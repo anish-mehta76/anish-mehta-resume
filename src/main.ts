@@ -4,6 +4,7 @@ import './styles/features.css';
 import './styles/quickview.css';
 import './styles/print.css';
 import { scores, toChart } from './pcos';
+import { SKILL_VIZ, type State } from './skills';
 
 // Progressive enhancement only: the page is fully pre-rendered without this file.
 const root = document.documentElement;
@@ -169,6 +170,73 @@ if (gbm) {
   });
   $('svg', gbm)?.addEventListener('mouseleave', () => focus(null));
   $('.gb__groups', gbm)?.addEventListener('mouseleave', () => focus(null));
+}
+
+/* ---------- Skills: pick a method, then drive its demo ---------- */
+const skillsEl = $('#skills');
+if (skillsEl) {
+  const chips = $$<HTMLButtonElement>('[data-skill]', skillsEl);
+  const panels = $$('[data-skill-panel]', skillsEl);
+  chips.forEach((c) =>
+    c.addEventListener('click', () => {
+      press(chips, c);
+      panels.forEach((p) => p.classList.toggle('is-active', p.dataset.skillPanel === c.dataset.skill));
+    }),
+  );
+  panels.forEach((p) => {
+    const viz = SKILL_VIZ[p.dataset.skillPanel ?? ''];
+    if (!viz) return;
+    const state: State = Object.fromEntries(viz.controls.filter((c) => c.kind !== 'snap').map((c) => [c.key, c.value]));
+    const out = $('[data-sv-svg]', p);
+    const readout = $('[data-sv-readout]', p);
+    const ranges = $$<HTMLInputElement>('input[data-sv-key]', p);
+    const draw = () => {
+      const d = viz.draw(state);
+      if (out) out.innerHTML = d.svg;
+      if (readout) readout.textContent = d.readout;
+      ranges.forEach((i) => {
+        const c = viz.controls.find((x) => x.key === i.dataset.svKey && x.kind === 'range');
+        const o = $(`[data-sv-out="${i.dataset.svKey}"]`, p);
+        if (o && c?.kind === 'range') o.textContent = c.fmt ? c.fmt(Number(i.value)) : i.value;
+      });
+    };
+    ranges.forEach((i) =>
+      i.addEventListener('input', () => {
+        state[i.dataset.svKey!] = Number(i.value);
+        draw();
+      }),
+    );
+    const opts = $$<HTMLButtonElement>('button[data-sv-key]', p);
+    opts.forEach((b) =>
+      b.addEventListener('click', () => {
+        state[b.dataset.svKey!] = b.dataset.svValue!;
+        press(opts.filter((x) => x.dataset.svKey === b.dataset.svKey), b);
+        draw();
+      }),
+    );
+    // "Snap" buttons glide the matching slider to a target value.
+    $$<HTMLButtonElement>('[data-sv-snap]', p).forEach((b) =>
+      b.addEventListener('click', () => {
+        const key = b.dataset.svSnap!;
+        const to = Number(b.dataset.svValue);
+        const input = ranges.find((r) => r.dataset.svKey === key);
+        const from = Number(state[key]);
+        const set = (v: number) => {
+          state[key] = v;
+          if (input) input.value = String(v);
+          draw();
+        };
+        if (reduceMotion) return set(to);
+        const t0 = performance.now();
+        const step = (t: number) => {
+          const k = Math.min(1, (t - t0) / 600);
+          set(Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))));
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }),
+    );
+  });
 }
 
 /* ---------- Timeline scrubber ---------- */

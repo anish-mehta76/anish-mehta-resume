@@ -1,6 +1,7 @@
-import type { Photo, Entry, GbmExplainer, Honor, ImpactNumber, Paper, PcosExplainer, Place, Resume } from './types';
+import type { Photo, Entry, GbmExplainer, Honor, ImpactNumber, Paper, PcosExplainer, Place, Resume, SkillItem } from './types';
 import { SECTION_LABELS, SECTION_ORDER } from './sections';
 import { CHART, scores, toChart } from './pcos';
+import { SKILL_VIZ, type Control } from './skills';
 import { landDotsPath, mapHeight, MAP, project } from './build/worldDots';
 
 // Pure string templates: used at build time (vite.config.ts) to pre-render the page.
@@ -326,6 +327,71 @@ function research(r: Resume): string {
   );
 }
 
+/* ---------- Skills: methods with live mini-demos ---------- */
+
+function skillControl(c: Control): string {
+  if (c.kind === 'range')
+    return `<label class="sv-ctl">
+      <span class="sv-ctl__head"><span>${esc(c.label)}</span><output data-sv-out="${c.key}">${esc(c.fmt ? c.fmt(c.value) : String(c.value))}</output></span>
+      <input type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.value}" data-sv-key="${c.key}" />
+    </label>`;
+  if (c.kind === 'choice')
+    return `<div class="sv-ctl" role="group" aria-label="${esc(c.label)}"><span class="sv-ctl__label">${esc(c.label)}</span>
+      <div class="sv-ctl__opts">${c.options
+        .map((o) => `<button type="button" class="step-btn" data-sv-key="${c.key}" data-sv-value="${esc(o.value)}" aria-pressed="${o.value === c.value}">${esc(o.label)}</button>`)
+        .join('')}</div></div>`;
+  return `<button type="button" class="step-btn sv-snap" data-sv-snap="${c.key}" data-sv-value="${c.value}">${esc(c.label)}</button>`;
+}
+
+function skillPanel(i: SkillItem, active: boolean): string {
+  const viz = SKILL_VIZ[i.viz!];
+  const state = Object.fromEntries(viz.controls.filter((c) => c.kind !== 'snap').map((c) => [c.key, c.value]));
+  const d = viz.draw(state);
+  return `
+    <article class="sk__panel${active ? ' is-active' : ''}" id="skill-${esc(i.viz!)}" data-skill-panel="${esc(i.viz!)}" aria-labelledby="skill-${esc(i.viz!)}-title">
+      <div class="sk__text">
+        <p class="section__kicker">${esc(i.name)}</p>
+        <h3 class="explainer__title" id="skill-${esc(i.viz!)}-title">${esc(i.title ?? i.name)}</h3>
+        ${i.what ? `<p>${esc(i.what)}</p>` : ''}
+        ${i.try ? `<p class="sk__try js-only"><strong>Try it:</strong> ${esc(i.try)}</p>` : ''}
+        ${i.used_in ? `<p class="sk__used"><span class="sk__used-label">Where I used it</span><span>${esc(i.used_in.text)}${draftBadge(i.used_in)}</span></p>` : ''}
+      </div>
+      <figure class="sk__viz">
+        <div class="sk__svg" data-sv-svg>${d.svg}</div>
+        <figcaption class="sk__readout" data-sv-readout aria-live="polite">${esc(d.readout)}</figcaption>
+        <div class="sk__controls js-only">${viz.controls.map(skillControl).join('')}</div>
+      </figure>
+    </article>`;
+}
+
+function skills(r: Resume): string {
+  const s = r.skills;
+  if (!s) return '';
+  const hasViz = (i: SkillItem) => !!i.viz && !!SKILL_VIZ[i.viz];
+  const all = s.groups.flatMap((g) => g.items).filter(hasViz);
+  const first = all[0];
+  const chip = (i: SkillItem) => {
+    const label = `${esc(i.name)}${i.detail ? ` <small>${esc(i.detail)}</small>` : ''}`;
+    return hasViz(i)
+      ? `<li><button type="button" class="sk__chip sk__chip--viz" data-skill="${esc(i.viz!)}" aria-pressed="${i === first}" aria-controls="skill-${esc(i.viz!)}">${label}</button></li>`
+      : `<li><span class="sk__chip">${label}</span></li>`;
+  };
+  const groups = s.groups
+    .map((g) => `<div class="sk__group"><h3 class="sk__group-label">${esc(g.label)}</h3><ul class="sk__chips">${g.items.map(chip).join('')}</ul></div>`)
+    .join('');
+  return section(
+    'skills',
+    'Skills',
+    `<p class="sk__intro">${esc(s.intro)}</p>
+     <div class="sk">
+       <div class="sk__groups">${groups}</div>
+       <div class="sk__stage">${all.map((i) => skillPanel(i, i === first)).join('')}</div>
+       <p class="explainer__note">${esc(s.note)}</p>
+     </div>`,
+    'Methods, explained',
+  );
+}
+
 /* ---------- Reading room ---------- */
 
 function paperCard(p: Paper): string {
@@ -528,6 +594,13 @@ function quickView(r: Resume, groups: { lead: Entry[]; debate: Entry[] }): strin
             ${e.degrees ? `<ul><li>${e.degrees.map(esc).join('; ')}</li></ul>` : ''}${e.gpa ? `<ul><li>GPA: ${esc(e.gpa)}</li></ul>` : ''}</div>`,
           )
           .join('')}</div>
+        ${block(
+          'skills',
+          'Skills',
+          (r.skills?.groups ?? [])
+            .map((g) => `<p><strong>${esc(g.label)}:</strong> ${g.items.map((i) => `${esc(i.name)}${i.detail ? ` (${esc(i.detail)})` : ''}`).join(', ')}</p>`)
+            .join(''),
+        )}
         ${block('research', 'Research', items(r.research))}
         ${block('papers', 'Papers', paperList)}
         ${block('service', 'Service', items(r.service))}
@@ -567,6 +640,7 @@ export function renderBody(r: Resume): string {
   const sections: Record<string, string> = {
     impact: impact(r),
     research: research(r),
+    skills: skills(r),
     papers: papers(r),
     service: section('service', 'Service', entries(r.service), 'Public health & education'),
     reach: reach(r),

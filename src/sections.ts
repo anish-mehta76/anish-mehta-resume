@@ -3,6 +3,7 @@
 export const SECTION_LABELS: Record<string, string> = {
   impact: 'Impact',
   research: 'Research',
+  skills: 'Skills',
   papers: 'Reading room',
   service: 'Service',
   reach: 'Reach',
@@ -14,4 +15,4 @@ export const SECTION_LABELS: Record<string, string> = {
   languages: 'Languages',
 };
 
-export const SECTION_ORDER = ['impact', 'research', 'papers', 'service', 'reach', 'leadership', 'voice', 'music', 'timeline', 'honors', 'languages'];
+export const SECTION_ORDER = ['impact', 'research', 'skills', 'papers', 'service', 'reach', 'leadership', 'voice', 'music', 'timeline', 'honors', 'languages'];

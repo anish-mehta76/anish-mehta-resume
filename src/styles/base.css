@@ -143,9 +143,18 @@ html.js.motion-ok .reveal.is-in { opacity: 1; transform: none; }
   box-shadow: 14px 14px 0 var(--jhu-spirit);
 }
 @media (max-width: 760px) {
-  .hero__grid { grid-template-columns: 1fr; gap: var(--space-4); }
-  .hero__photo { order: -1; width: 128px; }
-  .hero__photo img { border-radius: 50%; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; box-shadow: 0 0 0 4px var(--jhu-spirit); }
+  /* Compact header: small round photo beside the school line and name, everything else full width. */
+  .hero { padding-top: var(--space-5); }
+  .hero__grid { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-3); row-gap: 0; align-items: center; }
+  .hero__text { display: contents; }
+  .hero__text > * { grid-column: 1 / -1; }
+  .hero__photo { grid-column: 1; grid-row: 1 / span 2; width: 76px; align-self: center; }
+  .hero__photo img { border-radius: 50%; aspect-ratio: 1; object-fit: cover; object-position: 50% 22%; box-shadow: 0 0 0 3px var(--jhu-spirit); }
+  .hero__text > .hero__edu { grid-column: 2; grid-row: 1; align-self: end; font-size: 0.72rem; letter-spacing: 0.06em; gap: var(--space-1); }
+  .hero__logo { width: 20px; height: 20px; border-radius: 4px; }
+  .hero__text > .hero__name { grid-column: 2; grid-row: 2; align-self: start; margin: 0.15rem 0 0; font-size: clamp(1.75rem, 8.5vw, 2.25rem); line-height: 1.1; }
+  .hero__degrees { margin: var(--space-3) 0 var(--space-3); font-size: var(--step--1); }
+  .hero__tagline { font-size: var(--step-0); margin-bottom: var(--space-4); }
 }
 
 .with-photo { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--space-5); align-items: start; }

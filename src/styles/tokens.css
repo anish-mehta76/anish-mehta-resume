@@ -45,6 +45,9 @@
   --viz-2: #c2410c;
   --viz-3: #7c3aed;
   --viz-neutral: #93a1b5;
+  --viz-4: #0f766e;
+  --viz-5: #b7791f;
+  --viz-6: #be185d;
   --map-land: #d3dcea;
 }
 
@@ -67,6 +70,9 @@
     --viz-2: #fb923c;
     --viz-3: #c4b5fd;
     --viz-neutral: #6d82a3;
+    --viz-4: #5eead4;
+    --viz-5: #fcd34d;
+    --viz-6: #f9a8d4;
     --map-land: #1c3561;
   }
 }
@@ -86,5 +92,8 @@
   --viz-2: #fb923c;
   --viz-3: #c4b5fd;
   --viz-neutral: #6d82a3;
+  --viz-4: #5eead4;
+  --viz-5: #fcd34d;
+  --viz-6: #f9a8d4;
   --map-land: #1c3561;
 }

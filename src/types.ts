@@ -54,6 +54,7 @@ export interface Resume {
   };
   education: Education[];
   research: Entry[];
+  skills?: Skills;
   service: Entry[];
   leadership: Entry[];
   music_and_work: Entry[];
@@ -135,4 +136,20 @@ export interface IntroTranslation extends Draftable {
   lang: string;
   label: string;
   text: string;
+}
+
+export interface SkillItem {
+  name: string;
+  detail?: string;
+  viz?: string;
+  title?: string;
+  what?: string;
+  try?: string;
+  used_in?: { text: string; draft?: boolean };
+}
+
+export interface Skills {
+  intro: string;
+  note: string;
+  groups: { label: string; items: SkillItem[] }[];
 }

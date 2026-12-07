@@ -1,6 +1,7 @@
 {
   "_meta": {
     "sources": [
+      "Mehta_Anish_Resume_One_Page_Summer_Programs.pdf (2026-12-07, newest; supersedes the Hopkins Research resume)",
       "Mehta_Anish_Resume_Hopkins_Research copy.pdf",
       "College_ Supplemental Materials - Abstracts - Google Docs.pdf",
       "LinkedIn experience entries pasted by Anish (2026-10-16)"
@@ -22,7 +23,10 @@
       "PCOS: the diagnosis model was adopted. The explainer shows clinical + genetic data mapped to Reproductive vs Metabolic subtypes; the abstract's genetics-only finding stays in the reading room.",
       "Glioblastoma graphic approved for the public site (2026-10-16).",
       "Intro translations (Hindi, Spanish, Catalan) published at Anish's request (2026-10-17).",
-      "Paper status lines (unpublished / Regeneron STS submission) removed from the site at Anish's request (2026-10-17)."
+      "Paper status lines (unpublished / Regeneron STS submission) removed from the site at Anish's request (2026-10-17).",
+      "Major updated to B.S. Molecular and Cellular Biology + B.A. Public Health Studies; research entries refreshed from the 2026-12-07 resume.",
+      "Anish (2026-12-07): PCOS model uses 1,449 patients and found 3 genetic clusters (resume wording wins over the older abstract). National Merit Finalist is 2026. Paper submission statuses stay off the site.",
+      "Anish (2026-12-07): DESeq2, Seurat and fgsea were used in the Lopez-Bertoni Lab glioblastoma RNA-seq analysis. Skills demos use synthetic data only."
     ],
     "drafts_note": "Anything with \"draft\": true shows in `npm run dev` with a DRAFT badge and is left out of the published build until Anish approves it.",
     "privacy": "Private fields (phone) live in content/private.json, which is gitignored and never rendered.",
@@ -30,7 +34,7 @@
   },
   "person": {
     "name": "Anish Mehta",
-    "tagline": "Chemistry and public health student at Johns Hopkins. I built an AI model for PCOS diagnosis at Mount Sinai, founded two nonprofits that taught tens of thousands of students for free, and played lead saxophone in a Latin jazz big band.",
+    "tagline": "Molecular and cellular biology and public health student at Johns Hopkins. I built an AI model for PCOS diagnosis at Mount Sinai, founded two nonprofits that taught tens of thousands of students for free, and played lead saxophone in a Latin jazz big band.",
     "location": {
       "display": "New York / Baltimore",
       "full": "Scarsdale, New York",
@@ -49,7 +53,7 @@
     "looking_for": "Open to research assistant roles, summer programs and scholarships in science and public health.",
     "focus_areas": [
       "Public Health",
-      "Chemistry",
+      "Molecular Biology",
       "AI in Medicine",
       "Education Access",
       "History & Languages",
@@ -81,22 +85,22 @@
       {
         "lang": "en",
         "label": "English",
-        "text": "Chemistry and public health student at Johns Hopkins. I built an AI model for PCOS diagnosis at Mount Sinai, founded two nonprofits that taught tens of thousands of students for free, and played lead saxophone in a Latin jazz big band."
+        "text": "Molecular and cellular biology and public health student at Johns Hopkins. I built an AI model for PCOS diagnosis at Mount Sinai, founded two nonprofits that taught tens of thousands of students for free, and played lead saxophone in a Latin jazz big band."
       },
       {
         "lang": "hi",
         "label": "हिन्दी",
-        "text": "मैं जॉन्स हॉपकिन्स में रसायन विज्ञान और सार्वजनिक स्वास्थ्य का छात्र हूँ। मैंने माउंट सिनाई में PCOS के निदान के लिए एक AI मॉडल बनाया, दो गैर-लाभकारी संस्थाएँ शुरू कीं जिन्होंने हज़ारों छात्रों को मुफ़्त में पढ़ाया, और एक लैटिन जैज़ बिग बैंड में लीड सैक्सोफ़ोन बजाया।"
+        "text": "मैं जॉन्स हॉपकिन्स में आणविक एवं कोशिकीय जीव विज्ञान और सार्वजनिक स्वास्थ्य का छात्र हूँ। मैंने माउंट सिनाई में PCOS के निदान के लिए एक AI मॉडल बनाया, दो गैर-लाभकारी संस्थाएँ शुरू कीं जिन्होंने हज़ारों छात्रों को मुफ़्त में पढ़ाया, और एक लैटिन जैज़ बिग बैंड में लीड सैक्सोफ़ोन बजाया।"
       },
       {
         "lang": "es",
         "label": "Español",
-        "text": "Soy estudiante de química y salud pública en Johns Hopkins. Desarrollé un modelo de IA para el diagnóstico del SOP (PCOS) en Mount Sinai, fundé dos organizaciones sin fines de lucro que enseñaron gratis a decenas de miles de estudiantes y toqué el saxofón principal en una big band de jazz latino."
+        "text": "Soy estudiante de biología molecular y celular y salud pública en Johns Hopkins. Desarrollé un modelo de IA para el diagnóstico del SOP (PCOS) en Mount Sinai, fundé dos organizaciones sin fines de lucro que enseñaron gratis a decenas de miles de estudiantes y toqué el saxofón principal en una big band de jazz latino."
       },
       {
         "lang": "ca",
         "label": "Català",
-        "text": "Soc estudiant de química i salut pública a Johns Hopkins. Vaig desenvolupar un model d'IA per al diagnòstic de la SOP (PCOS) a Mount Sinai, vaig fundar dues organitzacions sense ànim de lucre que van ensenyar gratuïtament desenes de milers d'estudiants i vaig tocar el saxòfon principal en una big band de jazz llatí."
+        "text": "Soc estudiant de biologia molecular i cel·lular i salut pública a Johns Hopkins. Vaig desenvolupar un model d'IA per al diagnòstic de la SOP (PCOS) a Mount Sinai, vaig fundar dues organitzacions sense ànim de lucre que van ensenyar gratuïtament desenes de milers d'estudiants i vaig tocar el saxòfon principal en una big band de jazz llatí."
       }
     ]
   },
@@ -107,7 +111,7 @@
       "start": "2026",
       "end": null,
       "degrees": [
-        "B.S. Chemistry",
+        "B.S. Molecular and Cellular Biology",
         "B.A. Public Health Studies"
       ],
       "display_dates": "Class of 2030"
@@ -133,16 +137,17 @@
         "health"
       ],
       "bullets": [
-        "Using R to analyze gene expression across glioblastoma cohorts, identifying upregulated genes shared across datasets",
-        "Building receptor-specific correlation matrices to map gene networks associated with TGFBR1 and TGFBR2",
-        "Applying single-sample gene set enrichment analysis (ssGSEA) to distinguish shared cancer-related programs from receptor-specific metabolic pathways",
-        "Developing candidate genomic signatures to guide future TGFBR1 and TGFBR2 knockout experiments"
+        "Analyzing RNA sequencing of 100,000+ cell samples and 4 glioblastoma cohorts (2,000+ tumor and control samples)",
+        "Building receptor-specific Spearman correlation matrices in R to map gene networks associated with TGFBR1 and TGFBR2",
+        "Applying single-sample GSEA (ssGSEA) to separate shared cancer programs from receptor-specific metabolic pathways",
+        "Independently developing candidate genomic signatures to guide future TGFBR1 and TGFBR2 knockout experiments",
+        "Proposed knockdown validation submitted to Hopkins' PURA and URSCA undergraduate research grant competitions"
       ]
     },
     {
       "org": "Icahn School of Medicine at Mount Sinai",
       "location": "New York, NY",
-      "role": "Intern to Dr. Andrea Dunaif, Endocrinology Chief",
+      "role": "Research Intern to Dr. Andrea Dunaif, Chief of Endocrinology",
       "start": "2023",
       "end": "2026",
       "tags": [
@@ -151,8 +156,9 @@
         "ai"
       ],
       "bullets": [
-        "Developed AI model in R to improve Polycystic Ovary Syndrome (PCOS) diagnosis/subtype classification",
-        "Model adopted across department, replacing prior system for clinical research"
+        "Built an AI/ML model in R for PCOS diagnosis and subtyping using 1,449 patients (Mount Sinai, UK Biobank)",
+        "Found 3 genetic clusters (PCA, hierarchical clustering) paralleling reproductive, metabolic, and background subtypes",
+        "Evaluated with cross-validation and AUC; wrote all code independently; model adopted across the department, replacing the prior system for clinical research"
       ]
     },
     {
@@ -231,6 +237,136 @@
       ]
     }
   ],
+  "skills": {
+    "intro": "The methods from my resume, each with a small demo of what it actually does. Pick one, then play with the controls.",
+    "note": "Illustrative, made-up data only. No study or patient data.",
+    "groups": [
+      {
+        "label": "Programming & Data",
+        "items": [
+          {
+            "name": "R",
+            "detail": "primary"
+          },
+          {
+            "name": "DESeq2",
+            "viz": "deseq2",
+            "title": "DESeq2: which genes change between two groups?",
+            "what": "DESeq2 compares gene counts between two groups of samples, such as tumor and control. For every gene it estimates the fold change (how much higher or lower it is) and a p-value (how likely that difference is just noise). A volcano plot shows both at once: genes far to the left or right changed a lot, and genes near the top are the most certain.",
+            "try": "Move the cutoffs to see how many genes count as significantly up or down.",
+            "used_in": {
+              "text": "Lopez-Bertoni Lab: glioblastoma RNA-seq analysis."
+            }
+          },
+          {
+            "name": "Seurat",
+            "viz": "seurat",
+            "title": "Seurat: sorting thousands of single cells into types",
+            "what": "Single-cell RNA-seq measures the genes switched on in each individual cell. Seurat cleans those counts, squeezes thousands of genes down to a 2-D map, and groups cells with similar expression into clusters. Clusters usually line up with cell types. Each dot here is one cell.",
+            "try": "Switch between coloring cells by cluster and by how much of one marker gene they express.",
+            "used_in": {
+              "text": "Lopez-Bertoni Lab: glioblastoma RNA-seq analysis."
+            }
+          },
+          {
+            "name": "fgsea",
+            "viz": "fgsea",
+            "title": "fgsea: did a whole pathway shift, not just one gene?",
+            "what": "Rank every gene from most up to most down. Then walk down the list: the score jumps each time you hit a gene in the pathway and drifts down otherwise. A big early peak means the pathway's genes bunch near the top, so the pathway as a whole is up. A dip at the end means it is down.",
+            "try": "Pick a pathway to see where its genes fall in the ranked list.",
+            "used_in": {
+              "text": "Lopez-Bertoni Lab: glioblastoma RNA-seq analysis."
+            }
+          },
+          {
+            "name": "tidyverse"
+          },
+          {
+            "name": "Python"
+          },
+          {
+            "name": "SQL"
+          }
+        ]
+      },
+      {
+        "label": "Statistical Methods",
+        "items": [
+          {
+            "name": "Machine learning",
+            "detail": "random forest",
+            "viz": "forest",
+            "title": "Random forest: many small decision trees, voting",
+            "what": "A decision tree sorts patients with yes/no questions, like “is this value above a cutoff?” One tree is blocky and overfits. A random forest trains many trees, each on a random resample of the patients and random features, and lets them vote. The shaded background is the forest's answer for every possible patient.",
+            "try": "Add trees and watch the boundary go from blocky to smooth.",
+            "used_in": {
+              "text": "Mount Sinai: the PCOS diagnosis and subtyping model."
+            }
+          },
+          {
+            "name": "PCA",
+            "viz": "pca",
+            "title": "PCA: finding the direction with the most spread",
+            "what": "When every patient has hundreds of measurements, PCA finds new axes that keep as much of the variation as possible. The first principal component (PC1) is the line along which the points are most spread out. PC2 is the next best, at a right angle. Keeping just a few components shrinks the data without losing much.",
+            "try": "Rotate the line and watch the bar. Then press Snap to PC1.",
+            "used_in": {
+              "text": "Mount Sinai: the PCOS diagnosis and subtyping model."
+            }
+          },
+          {
+            "name": "Hierarchical clustering",
+            "viz": "hclust",
+            "title": "Hierarchical clustering: a family tree for samples",
+            "what": "Start with every sample on its own, then keep joining the two most similar groups until everything is one group. The tree (dendrogram) records each join and how far apart the groups were. Cutting the tree at a height gives clusters: a low cut gives many small groups, a high cut gives a few big ones.",
+            "try": "Move the cut line to change the number of clusters.",
+            "used_in": {
+              "text": "Mount Sinai: the PCOS diagnosis and subtyping model."
+            }
+          },
+          {
+            "name": "Spearman correlation",
+            "viz": "spearman",
+            "title": "Spearman correlation: do two genes rise together?",
+            "what": "Spearman correlation swaps each value for its rank, then checks how well the ranks line up: +1 means they rise together, −1 means one falls as the other rises, 0 means no link. Because it only uses ranks, the relationship doesn't have to be a straight line, and one extreme value can't hijack it the way it can with Pearson correlation.",
+            "try": "Change how tightly the genes track each other, then add an outlier and compare ρ with r.",
+            "used_in": {
+              "text": "Lopez-Bertoni Lab: glioblastoma RNA-seq analysis."
+            }
+          },
+          {
+            "name": "ssGSEA",
+            "viz": "ssgsea",
+            "title": "ssGSEA: a pathway score for every single sample",
+            "what": "Group comparisons tell you a pathway is up on average. ssGSEA does the ranked-list walk inside each sample on its own, so every sample gets its own score for each pathway. Thousands of genes become a handful of pathway scores you can compare tumor by tumor.",
+            "try": "Pick a pathway to see each sample's score.",
+            "used_in": {
+              "text": "Lopez-Bertoni Lab: glioblastoma RNA-seq analysis."
+            }
+          },
+          {
+            "name": "Cross-validation",
+            "viz": "cv",
+            "title": "Cross-validation: testing on data the model hasn't seen",
+            "what": "Split the patients into 5 equal folds. Train on 4, test on the 5th, and repeat until every fold has been the test set once. A model graded on data it trained on looks better than it is. Averaging the 5 test scores gives an honest estimate of how it will do on new patients.",
+            "try": "Step through the five rounds.",
+            "used_in": {
+              "text": "Mount Sinai: the PCOS diagnosis and subtyping model."
+            }
+          },
+          {
+            "name": "AUC",
+            "viz": "auc",
+            "title": "AUC: how well a score separates two groups",
+            "what": "A model gives each patient a score. Choose a cutoff and you get a true positive rate (cases caught) and a false positive rate (healthy people wrongly flagged). Sliding the cutoff across every value traces the ROC curve. The area under it, the AUC, is 0.5 for a coin flip and 1.0 for perfect separation.",
+            "try": "Move the cutoff, then pull the two groups apart or together.",
+            "used_in": {
+              "text": "Mount Sinai: the PCOS diagnosis and subtyping model."
+            }
+          }
+        ]
+      }
+    ]
+  },
   "service": [
     {
       "org": "Baltimore City Health Department",
@@ -457,9 +593,9 @@
     },
     {
       "category": "Academic Distinction",
-      "title": "National Merit Semifinalist — PSAT/NMSQT (1520/1520)",
+      "title": "National Merit Finalist — PSAT/NMSQT (1520/1520)",
       "years": [
-        "2025"
+        "2026"
       ]
     },
     {
@@ -668,7 +804,7 @@
           "text": "No clear pattern either way, so the model doesn't force a label."
         }
       },
-      "footnote": "Genetic data alone didn't separate subtypes in my study (see the reading room). Combining it with clinical measurements is what makes the sorting work."
+      "footnote": "Built on 1,449 patients from Mount Sinai and UK Biobank. PCA and hierarchical clustering found 3 genetic clusters that parallel the reproductive, metabolic and background subtypes."
     },
     "glioblastoma": {
       "title": "TGF-β signaling in glioblastoma: the pathway and the genes around it",
